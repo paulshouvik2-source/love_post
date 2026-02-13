@@ -1,0 +1,937 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guddi & Spijo - Forever Love Story</title>
+    <!-- Background Music - Start Playing Immediately -->
+    <audio loop autoplay playsinline id="bgMusic" style="display:none;">
+        <source src="abc.mp3" type="audio/mpeg">
+    </audio>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #d946ef 100%);
+            padding: 20px 10px;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .main-heart {
+            font-size: 80px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.1em;
+            margin: 8px 0;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            line-height: 1.4;
+        }
+
+        .love-text {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ff69b4;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            margin-top: 12px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .button-container {
+            margin-top: 20px;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 0.9em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .photo-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99998;
+            padding: 40px 20px;
+            overflow: hidden;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .photo-section.revealed {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .photo-gallery {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .gallery-photo {
+            position: fixed;
+            top: 155%;
+            left: 50%;
+            width: 300px;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 6px solid white;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            animation: photoAppear 0.4s ease-out forwards;
+            z-index: 99999;
+        }
+
+        @keyframes photoAppear {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes photoDisappear {
+            from {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+            to {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5) rotate(5deg);
+            }
+        }
+
+        .gallery-photo.disappearing {
+            animation: photoDisappear 0.4s ease-in forwards;
+        }
+
+        .gallery-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-year-label {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ffb6c1;
+            font-size: 1em;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            z-index: 99999;
+        }
+
+        .story {
+            color: #fff;
+            font-size: 1em;
+            margin: 12px 0;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            max-width: 600px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .shayari {
+            color: #ffe4e1;
+            font-size: 1.3em;
+            margin: 30px 0;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            max-width: 650px;
+            line-height: 1.9;
+            font-style: italic;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-left: 5px solid #ff69b4;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        .sign-off {
+            color: #ffb6c1;
+            font-size: 1em;
+            margin-top: 15px;
+            animation: fadeInUp 1s ease-out 0.8s both;
+            font-weight: bold;
+        }
+
+        .hidden-section {
+            display: none;
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        .hidden-section.revealed {
+            display: block;
+        }
+
+        .reveal-button {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFA502 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.9em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 8px 6px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .reveal-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .reveal-button:active {
+            transform: scale(0.95);
+        }
+
+        .bengali-shayari {
+            color: #fff8dc;
+            font-size: 1em;
+            margin: 15px 0;
+            line-height: 1.6;
+            font-style: italic;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-left: 5px solid #FFD700;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        .fun-activities {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .activity-button {
+            background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 18px;
+            font-size: 0.85em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 6px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .activity-button:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .activity-button:active {
+            transform: scale(0.95);
+        }
+
+        .activity-title {
+            color: #ffb6c1;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .heart-rain {
+            position: fixed;
+            pointer-events: none;
+            font-size: 4em;
+            animation: rainHearts ease-in forwards;
+        }
+
+        @keyframes rainHearts {
+            0% {
+                transform: translateY(-10vh) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message-box {
+            background: rgba(255, 192, 203, 0.2);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 12px 0;
+            color: white;
+            font-size: 0.9em;
+            border: 2px solid #FFB6C1;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2em;
+            opacity: 0.6;
+            animation: float linear forwards;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5em;
+            animation: sparkleFloat linear forwards;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .music-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-button:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .music-button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Control Button -->
+    <button class="music-button" id="musicToggle" onclick="toggleMusic()">🎵</button>
+
+    <div class="container">
+        <div class="main-heart">❤️</div>
+        <h1>Guddi & Spijo</h1>
+        
+        <div class="story">
+            11 years of love, laughter, and endless memories...
+            <br>
+            and now, forever as Mr. & Mrs.
+        </div>
+
+        <div class="message" style="animation: fadeInUp 1s ease-out 0.6s both;">
+            Happy Valentine's Day to my Beautiful Wife Guddi 💕
+        </div>
+
+        <div class="love-text">Every moment with you is a blessing ✨</div>
+
+        <!-- Reveal Buttons -->
+        <div style="margin: 30px 0;">
+            <button class="reveal-button" onclick="revealPhoto()">📷 Reveal Our Photo</button>
+            <button class="reveal-button" onclick="revealBengali()">🎤 Surprise</button>
+            <button class="reveal-button" onclick="startActivities()">🎮 Fun Activities</button>
+        </div>
+
+        <!-- Hidden Photo Section -->
+        <div class="hidden-section" id="photoSection">
+            <div class="photo-section" id="photoDisplay">
+                <div class="photo-gallery" id="photoGallery"></div>
+            </div>
+        </div>
+
+        <!-- Hidden Bengali Shayari Section -->
+        <div class="hidden-section" id="bengaliSection">
+            <div class="bengali-shayari">
+                "ভাল্লাগে হাঁটতে তোর হাত ধরে<br>
+                ভাবনা তোর আসছে দিন রাত ধরে,<br>
+                এলোমেলো মনটাকে<br>
+                কি করে আর রাখে,<br>
+                কেন আমি এত করে তোকে চাই ..<br><br>
+                পারবোনা, আমি ছাড়তে তোকে<br>
+                পারবনা, আমি ভুলতে তোকে,<br><br>
+                পারবোনা, ছেড়ে বাঁচতে তোকে<br>
+                হয়ে যা না রাজি একবার।"
+            </div>
+        </div>
+
+        <!-- Hidden Fun Activities Section -->
+        <div class="hidden-section" id="activitiesSection">
+            <div class="fun-activities">
+                <div class="activity-title">🎉 Fun Activities for Guddi 🎉</div>
+                
+                <div class="activity-button" onclick="heartRain()">💖 Rain Effect</div>
+                <div class="activity-button" onclick="bigCelebration()">🎊 Big Celebration!</div>
+                <div class="activity-button" onclick="loveMessage()">💌 Love Message</div>
+                <div class="activity-button" onclick="danceHearts()">💃 Dance Hearts</div>
+                <div class="activity-button" onclick="surpriseEffect()">🎁 Surprise!</div>
+                
+                <div id="messageDisplay" class="message-box" style="display: none; margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <div class="button-container" style="margin-top: 40px;">
+            <button onclick="triggerCelebration()">💖 Click for Magic ✨</button>
+        </div>
+
+        <div class="sign-off">
+            Forever yours with all my love,<br>
+            Spijo ❤️
+        </div>
+    </div>
+
+    <script>
+        // Music Toggle Function
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+
+        function updateMusicButton() {
+            musicToggle.textContent = bgMusic.muted ? '🔇' : '🎵';
+        }
+
+        async function toggleMusic() {
+            if (bgMusic.paused) {
+                try {
+                    await bgMusic.play();
+                } catch (e) {
+                    console.log('Play failed on toggle');
+                }
+            }
+            bgMusic.muted = !bgMusic.muted;
+            updateMusicButton();
+        }
+
+        // Reveal Functions
+        function revealPhoto() {
+            const photoSection = document.getElementById('photoSection');
+            const photoDisplay = document.getElementById('photoDisplay');
+            const bengaliSection = document.getElementById('bengaliSection');
+            const activitiesSection = document.getElementById('activitiesSection');
+            const buttonContainer = document.querySelector('.button-container');
+            const signOff = document.querySelector('.sign-off');
+            
+            if (photoSection.classList.contains('revealed')) {
+                photoSection.classList.remove('revealed');
+                photoDisplay.classList.remove('revealed');
+                buttonContainer.style.display = 'block';
+                signOff.style.display = 'block';
+                photoRevealed = false;
+            } else {
+                photoSection.classList.add('revealed');
+                photoDisplay.classList.add('revealed');
+                bengaliSection.classList.remove('revealed');
+                activitiesSection.classList.remove('revealed');
+                buttonContainer.style.display = 'none';
+                signOff.style.display = 'none';
+                initializePhotoGallery();
+                photoRevealed = true;
+            }
+        }
+
+        function revealBengali() {
+            const bengaliSection = document.getElementById('bengaliSection');
+            const activitiesSection = document.getElementById('activitiesSection');
+            const photoSection = document.getElementById('photoSection');
+            const photoDisplay = document.getElementById('photoDisplay');
+            
+            if (bengaliSection.classList.contains('revealed')) {
+                bengaliSection.classList.remove('revealed');
+            } else {
+                bengaliSection.classList.add('revealed');
+                activitiesSection.classList.remove('revealed');
+                photoSection.classList.remove('revealed');
+                photoDisplay.classList.remove('revealed');
+                triggerCelebration();
+            }
+        }
+
+        function startActivities() {
+            const activitiesSection = document.getElementById('activitiesSection');
+            const bengaliSection = document.getElementById('bengaliSection');
+            const photoSection = document.getElementById('photoSection');
+            const photoDisplay = document.getElementById('photoDisplay');
+            
+            if (activitiesSection.classList.contains('revealed')) {
+                activitiesSection.classList.remove('revealed');
+            } else {
+                activitiesSection.classList.add('revealed');
+                bengaliSection.classList.remove('revealed');
+                photoSection.classList.remove('revealed');
+                photoDisplay.classList.remove('revealed');
+                triggerCelebration();
+            }
+        }
+
+        // Fun Activity Functions
+        function heartRain() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '-50px';
+                    heart.style.fontSize = '3em';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    document.body.appendChild(heart);
+                    
+                    let top = -50;
+                    const speed = Math.random() * 2 + 1;
+                    const animate = setInterval(() => {
+                        top += speed;
+                        heart.style.top = top + 'px';
+                        if (top > window.innerHeight) {
+                            clearInterval(animate);
+                            heart.remove();
+                        }
+                    }, 15);
+                }, i * 30);
+            }
+        }
+
+        function bigCelebration() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                    createHeart();
+                    createSparkle();
+                }, i * 15);
+            }
+        }
+
+        function loveMessage() {
+            const messages = [
+                "প্রিয়া, তুই আমার জীবনের সবচেয়ে সুন্দর অধ্যায়! 💕",
+                "আমাদের ১১ বছরের প্রেম চিরকাল থাকবে। ❤️",
+                "তুই আমার হৃদয়ের রানী, চিরকালের জন্য। 👑",
+                "প্রতিটি মুহূর্ত তোর সাথে আমার জন্য বিশেষ। ✨",
+                "তুই আমার সবকিছু,! ❤️ আমার প্রিয় গুড্ডি"
+            ];
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            const messageDisplay = document.getElementById('messageDisplay');
+            messageDisplay.textContent = randomMsg;
+            messageDisplay.style.display = 'block';
+        }
+
+        function danceHearts() {
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = '💃';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.bottom = '-50px';
+                    heart.style.fontSize = '3em';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    document.body.appendChild(heart);
+                    
+                    let bottom = -50;
+                    const speed = Math.random() * 1.5 + 1.5;
+                    const animate = setInterval(() => {
+                        bottom += speed;
+                        heart.style.bottom = bottom + 'px';
+                        if (bottom > window.innerHeight + 100) {
+                            clearInterval(animate);
+                            heart.remove();
+                        }
+                    }, 20);
+                }, i * 25);
+            }
+        }
+
+        const surpriseMessages = [
+            "🎁 You are my greatest gift! 🎁",
+            "💎 You shine like a diamond! 💎",
+            "👑 My queen, my everything! 👑",
+            "🌹 Beautiful inside and out! 🌹",
+            "⭐ You are my star! ⭐"
+        ];
+        let surpriseIndex = 0;
+
+        function surpriseEffect() {
+            const messageDisplay = document.getElementById('messageDisplay');
+            const nextSurprise = surpriseMessages[surpriseIndex];
+            surpriseIndex = (surpriseIndex + 1) % surpriseMessages.length;
+
+            // Force a visible refresh so each click updates clearly.
+            messageDisplay.style.display = 'none';
+            messageDisplay.offsetHeight;
+            messageDisplay.textContent = nextSurprise;
+            messageDisplay.style.display = 'block';
+        }
+
+        // Photo Gallery Data
+        const photos = [
+            { src: '2015.jpeg', year: '2015' },
+            { src: '2016.jpeg', year: '2016' },
+            { src: '2017.jpeg', year: '2017' },
+            { src: '2018.jpeg', year: '2018' },
+            { src: '2019.jpeg', year: '2019' },
+            { src: '2020.jpeg', year: '2020' },
+            { src: '2021.jpeg', year: '2021' },
+            { src: '2022.jpeg', year: '2022' },
+            { src: '2023.jpeg', year: '2023' },
+            { src: '2024.jpeg', year: '2024' },
+            { src: '2025.jpeg', year: '2025' },
+            { src: '2026_And Wedding.jpeg', year: '2026 💍' }
+        ];
+
+        let photoRevealed = false;
+
+        // Initialize photo gallery
+        let photoTimeouts = [];
+
+        function initializePhotoGallery() {
+            // Clear any existing timeouts from previous gallery runs
+            photoTimeouts.forEach(timeoutId => clearTimeout(timeoutId));
+            photoTimeouts = [];
+            
+            const gallery = document.getElementById('photoGallery');
+            gallery.innerHTML = '';
+            
+            let currentPhotoIndex = 0;
+            
+            function displayNextPhoto() {
+                if (currentPhotoIndex >= photos.length) {
+                    // All photos shown, hide the overlay and return to startup
+                    const photoSection = document.getElementById('photoSection');
+                    const buttonContainer = document.querySelector('.button-container');
+                    const signOff = document.querySelector('.sign-off');
+                    photoSection.classList.remove('revealed');
+                    buttonContainer.style.display = 'block';
+                    signOff.style.display = 'block';
+                    triggerCelebration();
+                    return;
+                }
+                
+                const photo = photos[currentPhotoIndex];
+                const photoDiv = document.createElement('div');
+                photoDiv.classList.add('gallery-photo');
+                
+                photoDiv.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.year}">
+                    <div class="photo-year-label">${photo.year}</div>
+                `;
+                
+                gallery.appendChild(photoDiv);
+                
+                // Show for 2 seconds
+                const timeout1 = setTimeout(() => {
+                    photoDiv.classList.add('disappearing');
+                    
+                    // Remove after disappear animation
+                    const timeout2 = setTimeout(() => {
+                        photoDiv.remove();
+                        currentPhotoIndex++;
+                        displayNextPhoto();
+                    }, 400);
+                    photoTimeouts.push(timeout2);
+                }, 2000);
+                photoTimeouts.push(timeout1);
+            }
+            
+            displayNextPhoto();
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.textContent = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.bottom = '-50px';
+            heart.style.fontSize = '2.5em';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            document.body.appendChild(heart);
+
+            let bottom = -50;
+            const speed = Math.random() * 2 + 2;
+            const animate = setInterval(() => {
+                bottom += speed;
+                heart.style.bottom = bottom + 'px';
+                if (bottom > window.innerHeight + 50) {
+                    clearInterval(animate);
+                    heart.remove();
+                }
+            }, 20);
+        }
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.textContent = '✨';
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.bottom = '-50px';
+            sparkle.style.fontSize = '2em';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '9999';
+            document.body.appendChild(sparkle);
+
+            let bottom = -50;
+            let left = parseFloat(sparkle.style.left);
+            const speed = Math.random() * 1.5 + 2;
+            const drift = Math.random() - 0.5;
+            const animate = setInterval(() => {
+                bottom += speed;
+                left += drift;
+                sparkle.style.bottom = bottom + 'px';
+                sparkle.style.left = left + 'vw';
+                if (bottom > window.innerHeight + 50) {
+                    clearInterval(animate);
+                    sparkle.remove();
+                }
+            }, 20);
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.textContent = ['🎉', '💝', '🌹', '💕', '✨', '🎊', '👰', '🤵'][Math.floor(Math.random() * 8)];
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = (Math.random() * 1.5 + 1) + 'em';
+            confetti.style.pointerEvents = 'none';
+            confetti.style.zIndex = '9999';
+            document.body.appendChild(confetti);
+
+            let top = -50;
+            let left = parseFloat(confetti.style.left);
+            const speed = Math.random() * 3 + 2;
+            const drift = (Math.random() - 0.5) * 0.5;
+            let rotation = 0;
+            const animate = setInterval(() => {
+                top += speed;
+                left += drift;
+                rotation += 10;
+                confetti.style.top = top + 'px';
+                confetti.style.left = left + '%';
+                confetti.style.transform = `rotate(${rotation}deg)`;
+                if (top > window.innerHeight + 50) {
+                    clearInterval(animate);
+                    confetti.remove();
+                }
+            }, 20);
+        }
+
+        // Trigger celebration
+        function triggerCelebration() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => createConfetti(), i * 25);
+            }
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createHeart(), i * 40);
+            }
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => createSparkle(), i * 30);
+            }
+        }
+
+        // Continuously create hearts in the background
+        setInterval(createHeart, 1500);
+
+        // Initial animation setup
+        window.addEventListener('load', () => {
+            // Create some initial hearts and sparkles
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    createHeart();
+                    createSparkle();
+                }, i * 400);
+            }
+        });
+        // Music setup
+        bgMusic.volume = 1;
+        bgMusic.playbackRate = 1.1;
+
+        ['play', 'pause', 'volumechange', 'ended'].forEach(eventName => {
+            bgMusic.addEventListener(eventName, updateMusicButton);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateMusicButton();
+            bgMusic.muted = false;
+            bgMusic.play().then(updateMusicButton).catch(async () => {
+                // If sound autoplay is blocked, fallback to muted autoplay.
+                bgMusic.muted = true;
+                try {
+                    await bgMusic.play();
+                } catch (e) {
+                    // Some browsers may block autoplay entirely.
+                }
+                updateMusicButton();
+            });
+        });
+
+        // Ensure playback starts after first gesture on strict autoplay browsers.
+        document.addEventListener('click', async () => {
+            if (bgMusic.paused) {
+                bgMusic.muted = false;
+                try {
+                    await bgMusic.play();
+                } catch (e) {
+                    console.log('Play failed on first click');
+                }
+                updateMusicButton();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
+
