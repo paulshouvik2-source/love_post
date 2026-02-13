@@ -19,7 +19,7 @@
             width: 100%;
             min-height: 100vh;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #d946ef 100%);
-            padding: 20px 10px;
+            padding: 20px 10px 110px;
             font-family: 'Georgia', serif;
             overflow-x: hidden;
         }
@@ -99,6 +99,14 @@
         .button-container {
             margin-top: 20px;
             animation: fadeInUp 1s ease-out 0.9s both;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            transform: none;
+            z-index: 100000;
+            width: auto;
+            max-width: none;
+            text-align: left;
         }
 
         button {
@@ -456,11 +464,132 @@
         .music-button:active {
             transform: scale(0.95);
         }
+
+        .magic-bg-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: url("Marriage_special.jpeg");
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 2000;
+            pointer-events: none;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+        }
+
+        .magic-bg-overlay.active {
+            opacity: 0.42;
+            visibility: visible;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 14px 8px 120px;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 72px 4px 0;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .main-heart {
+                font-size: 64px;
+            }
+
+            .story,
+            .message,
+            .love-text,
+            .sign-off {
+                font-size: 0.95em;
+                line-height: 1.5;
+            }
+
+            .shayari {
+                font-size: 1.05em;
+                line-height: 1.7;
+                padding: 14px;
+                margin: 18px 0;
+            }
+
+            .bengali-shayari {
+                font-size: 0.92em;
+                line-height: 1.5;
+                padding: 12px;
+            }
+
+            .reveal-button,
+            .activity-button,
+            .button-container button {
+                width: 100%;
+                max-width: 340px;
+                margin: 6px auto;
+                display: block;
+                padding: 12px 16px;
+                font-size: 0.95em;
+            }
+
+            .button-container {
+                top: calc(env(safe-area-inset-top, 0px) + 10px);
+                left: 12px;
+                width: auto;
+                max-width: none;
+            }
+
+            .button-container button {
+                width: auto;
+                max-width: none;
+                margin: 0;
+                padding: 10px 12px;
+                font-size: 0.82em;
+                white-space: nowrap;
+                border-radius: 999px;
+            }
+
+            .fun-activities {
+                padding: 12px 10px;
+            }
+
+            .message-box {
+                font-size: 0.9em;
+            }
+
+            .photo-section {
+                padding: 78px 10px 20px;
+            }
+
+            .gallery-photo {
+                width: min(85vw, 320px);
+                height: min(70vh, 430px);
+                border-width: 4px;
+            }
+
+            .photo-year-label {
+                font-size: 0.92em;
+                padding: 8px 10px;
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .music-button {
+                top: 14px;
+                right: 14px;
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+        }
     </style>
 </head>
 <body>
     <!-- Music Control Button -->
     <button class="music-button" id="musicToggle" onclick="toggleMusic()">🎵</button>
+    <div class="magic-bg-overlay" id="magicBgOverlay"></div>
 
     <div class="container">
         <div class="main-heart">❤️</div>
@@ -522,14 +651,13 @@
             </div>
         </div>
 
-        <div class="button-container" style="margin-top: 40px;">
-            <button onclick="triggerCelebration()">💖 Click for Magic ✨</button>
-        </div>
-
         <div class="sign-off">
             Forever yours with all my love,<br>
             Spijo ❤️
         </div>
+    </div>
+    <div class="button-container">
+        <button onclick="triggerMagic()">💖 Click for Magic ✨</button>
     </div>
 
     <script>
@@ -559,13 +687,11 @@
             const photoDisplay = document.getElementById('photoDisplay');
             const bengaliSection = document.getElementById('bengaliSection');
             const activitiesSection = document.getElementById('activitiesSection');
-            const buttonContainer = document.querySelector('.button-container');
             const signOff = document.querySelector('.sign-off');
             
             if (photoSection.classList.contains('revealed')) {
                 photoSection.classList.remove('revealed');
                 photoDisplay.classList.remove('revealed');
-                buttonContainer.style.display = 'block';
                 signOff.style.display = 'block';
                 photoRevealed = false;
             } else {
@@ -573,7 +699,6 @@
                 photoDisplay.classList.add('revealed');
                 bengaliSection.classList.remove('revealed');
                 activitiesSection.classList.remove('revealed');
-                buttonContainer.style.display = 'none';
                 signOff.style.display = 'none';
                 initializePhotoGallery();
                 photoRevealed = true;
@@ -701,6 +826,7 @@
             "⭐ You are my star! ⭐"
         ];
         let surpriseIndex = 0;
+        let magicOverlayTimer;
 
         function surpriseEffect() {
             const messageDisplay = document.getElementById('messageDisplay');
@@ -749,10 +875,8 @@
                 if (currentPhotoIndex >= photos.length) {
                     // All photos shown, hide the overlay and return to startup
                     const photoSection = document.getElementById('photoSection');
-                    const buttonContainer = document.querySelector('.button-container');
                     const signOff = document.querySelector('.sign-off');
                     photoSection.classList.remove('revealed');
-                    buttonContainer.style.display = 'block';
                     signOff.style.display = 'block';
                     triggerCelebration();
                     return;
@@ -881,6 +1005,21 @@
             for (let i = 0; i < 40; i++) {
                 setTimeout(() => createSparkle(), i * 30);
             }
+        }
+
+        function showMagicWeddingBackground() {
+            const magicBgOverlay = document.getElementById('magicBgOverlay');
+            magicBgOverlay.classList.add('active');
+
+            clearTimeout(magicOverlayTimer);
+            magicOverlayTimer = setTimeout(() => {
+                magicBgOverlay.classList.remove('active');
+            }, 6500);
+        }
+
+        function triggerMagic() {
+            triggerCelebration();
+            showMagicWeddingBackground();
         }
 
         // Continuously create hearts in the background
